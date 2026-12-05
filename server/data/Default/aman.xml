@@ -1,0 +1,10 @@
+<!-- what can be configured with the AMan -->
+<parts>
+  <part id="custom" share="" schema="custom.rng">
+    <description xml:lang="en">
+      <short>Settings</short>
+      <long>The text that is shown.</long>
+    </description>
+    <xml>custom.xml</xml>
+  </part>
+</parts>

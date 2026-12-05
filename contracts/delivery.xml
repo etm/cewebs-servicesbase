@@ -1,0 +1,59 @@
+<!--
+  Delivery: how the TransformationEngine gets content from a service.
+  Replaces CEWebSDelivery.wsdl (prepare, getDocument, getFile, getChunk).
+
+  /{instance}/{prepare|document|file|chunk}/{command}
+
+  Request headers: CEWEBS-KEY (mandatory), CEWEBS-USER, CEWEBS-LANGUAGE (comma
+  separated), CEWEBS-MODIFIED (iso8601, age of the copy in the engine cache).
+  All parameters belong to the command.
+
+  The engine calls prepare before document and file, in order to find out if a user is
+  necessary. It does not for chunk, so services have to check the user themselves.
+-->
+<description xmlns="http://riddl.org/ns/description/1.0" datatypeLibrary="http://www.w3.org/2001/XMLSchema-datatypes">
+  <message name="command">
+    <header name="CEWEBS-KEY" type="string"/>
+    <zeroOrMore>
+      <choice>
+        <parameter name="*" type="string"/>
+        <parameter name="*" mimetype="*"/>
+      </choice>
+    </zeroOrMore>
+  </message>
+  <message name="xml">
+    <parameter name="result" mimetype="text/xml"/>
+  </message>
+  <message name="content">
+    <parameter name="result" mimetype="*"/>
+  </message>
+
+  <resource>
+    <resource>
+      <resource relative="prepare">
+        <resource>
+          <get in="command" out="xml"/>
+          <post in="command" out="xml"/>
+        </resource>
+      </resource>
+      <resource relative="document">
+        <resource>
+          <get in="command" out="xml"/>
+          <post in="command" out="xml"/>
+        </resource>
+      </resource>
+      <resource relative="file">
+        <resource>
+          <get in="command" out="content"/>
+          <post in="command" out="content"/>
+        </resource>
+      </resource>
+      <resource relative="chunk">
+        <resource>
+          <get in="command" out="content"/>
+          <post in="command" out="content"/>
+        </resource>
+      </resource>
+    </resource>
+  </resource>
+</description>

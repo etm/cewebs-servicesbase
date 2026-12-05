@@ -1,0 +1,64 @@
+<!--
+  Repository: how a TransformationEngine registers itself and its services.
+  Replaces CEWebSRepository.wsdl. CEWEBS-KEY is the key of the engine, which is
+  returned by the initial POST.
+
+  POST   /                                  registerWithRepository
+  PUT    /                                  newEngineLocation
+  GET    /available                         getServices
+  POST   /services                          registerService
+  PUT    /services/{service}                rename
+  DELETE /services/{service}                unregisterService
+  GET    /services/{service}/entrypoints    getEntryPoints
+  GET    /services/{service}/reports        hasServiceReports
+  GET    /shared                            getSharedParts
+-->
+<description xmlns="http://riddl.org/ns/description/1.0" datatypeLibrary="http://www.w3.org/2001/XMLSchema-datatypes">
+  <message name="register">
+    <parameter name="key" type="string"/>
+    <parameter name="link" type="string"/>
+  </message>
+  <message name="location">
+    <header name="CEWEBS-KEY" type="string"/>
+    <parameter name="link" type="string"/>
+  </message>
+  <message name="service">
+    <header name="CEWEBS-KEY" type="string"/>
+    <parameter name="id" type="integer"/>
+    <parameter name="comment" type="string"/>
+  </message>
+  <message name="rename">
+    <header name="CEWEBS-KEY" type="string"/>
+    <parameter name="comment" type="string"/>
+  </message>
+  <message name="key">
+    <header name="CEWEBS-KEY" type="string"/>
+  </message>
+  <message name="xml">
+    <parameter name="result" mimetype="text/xml"/>
+  </message>
+
+  <resource>
+    <post in="register" out="xml"/>
+    <put in="location"/>
+    <resource relative="available">
+      <get in="key" out="xml"/>
+    </resource>
+    <resource relative="services">
+      <post in="service" out="xml"/>
+      <resource>
+        <put in="rename"/>
+        <delete in="key"/>
+        <resource relative="entrypoints">
+          <get in="key" out="xml"/>
+        </resource>
+        <resource relative="reports">
+          <get in="key" out="xml"/>
+        </resource>
+      </resource>
+    </resource>
+    <resource relative="shared">
+      <get in="key" out="xml"/>
+    </resource>
+  </resource>
+</description>

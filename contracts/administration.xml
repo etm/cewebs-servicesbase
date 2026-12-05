@@ -1,0 +1,55 @@
+<!--
+  Administration: how the AMan manages instances and configuration of a service.
+  Replaces CEWebSAdministration.wsdl.
+
+  POST   /                          createInstance
+  DELETE /{instance}                deleteInstance
+  GET    /{instance}/parts          getConfigurationParts
+  PUT    /{instance}/parts/{part}   setConfiguration
+  GET    /{instance}/entrypoints    getEntryPoints
+-->
+<description xmlns="http://riddl.org/ns/description/1.0" datatypeLibrary="http://www.w3.org/2001/XMLSchema-datatypes">
+  <message name="create">
+    <parameter name="authentication" type="string"/>
+    <parameter name="key" type="string"/>
+    <parameter name="description" type="string"/>
+  </message>
+  <message name="key">
+    <header name="CEWEBS-KEY" type="string"/>
+  </message>
+  <message name="change">
+    <header name="CEWEBS-KEY" type="string"/>
+    <parameter name="operation" type="string">
+      <choice>
+        <value>valueDelete</value>
+        <value>valueAdd</value>
+        <value>valueReplace</value>
+        <value>treeDelete</value>
+        <value>treeAdd</value>
+        <value>treeAddDynamic</value>
+        <value>treeReplace</value>
+      </choice>
+    </parameter>
+    <parameter name="path" type="string"/>
+    <parameter name="xml" type="string"/>
+  </message>
+  <message name="xml">
+    <parameter name="result" mimetype="text/xml"/>
+  </message>
+
+  <resource>
+    <post in="create" out="xml"/>
+    <resource>
+      <delete in="key"/>
+      <resource relative="parts">
+        <get in="key" out="xml"/>
+        <resource>
+          <put in="change" out="xml"/>
+        </resource>
+      </resource>
+      <resource relative="entrypoints">
+        <get in="key" out="xml"/>
+      </resource>
+    </resource>
+  </resource>
+</description>

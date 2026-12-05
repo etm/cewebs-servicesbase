@@ -1,0 +1,11 @@
+<element cewebs:uiversion="1.2" name="custom" datatypeLibrary="http://www.w3.org/2001/XMLSchema-datatypes" xmlns="http://relaxng.org/ns/structure/1.0" xmlns:cewebs="http://www.cewebs.org">
+  <cewebs:ui>
+    <cewebs:heading>Settings</cewebs:heading>
+  </cewebs:ui>
+  <element name="text">
+    <cewebs:ui><cewebs:label>Text:</cewebs:label></cewebs:ui>
+    <data type="string">
+      <param name="pattern">.*</param>
+    </data>
+  </element>
+</element>

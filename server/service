@@ -1,0 +1,54 @@
+#!/usr/bin/ruby -W0
+require 'digest/md5'
+require 'cewebs-servicesbase/service'
+
+# everything that produces markup, see CEWebS::View
+class HelloView < CEWebS::View
+  def initialize(text)
+    super()
+    @text = text
+  end
+  def document
+    p_ @text
+  end
+end
+
+# pages of the service, the user and the parameters are in r (see CEWebS::Request)
+class Hello < CEWebS::Delivery
+  def prepare(r)
+    r.command == 'show' ? CEWebS::Prepare.new(:cachekey => Digest::MD5.hexdigest('show'), :authenticate => false) : unknown(r)
+  end
+
+  def document(r)
+    return unknown(r) unless r.command == 'show'
+    custom = CEWebS::data(r.instance,'custom.xml')
+    # nil: the engine already has a current copy
+    modified = r.newer(custom) or return nil
+    CEWebS::Document.new(
+      :content  => HelloView.new(XML::Smart.open(custom).find('string(/custom/text)')).render(:document),
+      :modified => modified
+    )
+  end
+end
+
+# pages menu points can link to
+class HelloAdministration < CEWebS::Administration
+  def entry_points(instance,language)
+    [{ :command => 'show', :parameters => '', :description => 'Hello' }]
+  end
+end
+
+options = {
+  :bind => '127.0.0.1',
+  :host => 'localhost',
+  :port => 9030
+}
+
+Riddl::Server.new(CEWebS::declaration(File.join(__dir__,'service.riddl.xml')), options) do
+  accessible_description true
+
+  CEWebS::data_dir = File.join(__dir__,'data')
+
+  interface 'delivery', &CEWebS::delivery(Hello.new)
+  interface 'administration', &CEWebS::administration(HelloAdministration.new)
+end.loop!

@@ -1,0 +1,20 @@
+<!--
+  Notification: an engine or a service tells the AMan that it changed its own
+  configuration. Replaces CEWebSNotification.wsdl.
+
+  PUT /{part}   changeConfiguration
+-->
+<description xmlns="http://riddl.org/ns/description/1.0" datatypeLibrary="http://www.w3.org/2001/XMLSchema-datatypes">
+  <message name="change">
+    <header name="CEWEBS-KEY" type="string"/>
+    <parameter name="operation" type="string"/>
+    <parameter name="path" type="string"/>
+    <parameter name="xml" type="string"/>
+  </message>
+
+  <resource>
+    <resource>
+      <put in="change"/>
+    </resource>
+  </resource>
+</description>

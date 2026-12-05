@@ -1,0 +1,26 @@
+#!/usr/bin/ruby -W0
+# Please see the LICENSE.GPL file for copyright and distribution information
+require 'optparse'
+require 'cewebs-servicesbase/scaffold'
+
+ARGV.options { |opt|
+  opt.summary_indent = ' ' * 2
+  opt.banner = "Usage:\n#{opt.summary_indent}#{File.basename($0)} new DIR\n"
+  opt.on('Options:')
+  opt.on('--help', '-h', 'This text') { puts opt; exit }
+  opt.separator <<~END
+
+    new DIR  scaffolds a sample service, as a start for your own. Change identifier and port in service.xml
+             and service, and tell the AMan about it with: cewebs-aman service AMAN DIR
+  END
+  opt.parse!
+}
+command, dir = ARGV
+unless command == 'new' && ARGV.length == 2
+  puts ARGV.options
+  exit 1
+end
+# the sample is there to be changed, so it is never updated
+abort 'Directory already exists.' if File.exist?(dir)
+
+CEWebS::Scaffold::create(File.join(__dir__,'..','server'),dir)

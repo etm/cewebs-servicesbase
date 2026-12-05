@@ -1,0 +1,10 @@
+<!-- what cewebs-aman service tells the AMan -->
+<service>
+  <identifier>hello</identifier>
+  <delivery>http://127.0.0.1:9030/delivery</delivery>
+  <administration>http://127.0.0.1:9030/administration</administration>
+  <description xml:lang="en">
+    <name>Hello</name>
+    <details>Sample service, shows a text.</details>
+  </description>
+</service>

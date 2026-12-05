@@ -1,0 +1,42 @@
+<!--
+  Report: how the RMan gets reports from a service.
+  Replaces CEWebSReport.wsdl.
+
+  GET  /{instance}                          getReportList
+  GET  /{instance}/{report}/pages/{page}    getReportParameters
+  POST /{instance}/{report}                 getReport
+-->
+<description xmlns="http://riddl.org/ns/description/1.0" datatypeLibrary="http://www.w3.org/2001/XMLSchema-datatypes">
+  <message name="key">
+    <header name="CEWEBS-KEY" type="string"/>
+  </message>
+  <message name="parameters">
+    <header name="CEWEBS-KEY" type="string"/>
+    <zeroOrMore>
+      <choice>
+        <parameter name="*" type="string"/>
+        <parameter name="*" mimetype="*"/>
+      </choice>
+    </zeroOrMore>
+  </message>
+  <message name="xml">
+    <parameter name="result" mimetype="text/xml"/>
+  </message>
+  <message name="report">
+    <parameter name="result" mimetype="*"/>
+  </message>
+
+  <resource>
+    <resource>
+      <get in="key" out="xml"/>
+      <resource>
+        <post in="parameters" out="report"/>
+        <resource relative="pages">
+          <resource>
+            <get in="parameters" out="xml"/>
+          </resource>
+        </resource>
+      </resource>
+    </resource>
+  </resource>
+</description>
