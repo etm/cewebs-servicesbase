@@ -1,6 +1,6 @@
 Gem::Specification.new do |s|
   s.name             = "cewebs-servicesbase"
-  s.version          = "3.0.0"
+  s.version          = "3.0.1"
   s.platform         = Gem::Platform::RUBY
   s.license          = "GPL-3.0-or-later"
   s.summary          = "Base for all services of CEWebS"
@@ -12,6 +12,7 @@ Gem::Specification.new do |s|
   s.extra_rdoc_files = ['README.md']
   s.bindir           = 'tools'
   s.executables      = ['cewebs-servicesbase']
+  s.test_files       = Dir['test/tc_*.rb']
 
   s.required_ruby_version = '>=3.2'
 

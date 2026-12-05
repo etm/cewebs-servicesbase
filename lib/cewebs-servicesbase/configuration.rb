@@ -5,20 +5,20 @@ module CEWebS
   # Changes in configuration files. The same operation is applied by the AMan (to
   # its copy), by the services, and by the engine.
   module Configuration
+    # condition in a path, the texts in it can contain everything
+    PREDICATE = /(?<predicate>\[(?:[^\[\]"']|"[^"]*"|'[^']*'|\g<predicate>)*\])/
+
+    # text in a condition
+    def self::literal(text) #{{{
+      return "\"#{text}\"" unless text.include?('"')
+      return "'#{text}'" unless text.include?("'")
+      'concat(' + text.split(/(")/).reject(&:empty?).map { |t| t == '"' ? %q{'"'} : "\"#{t}\"" }.join(',') + ')'
+    end #}}}
+
     # path without conditions: a/b[@id="x"]/c => a/b/c
     # If there are multiple paths (connected by |) the last one is the actual path.
     def self::plain(path) #{{{
-      ret = +''
-      level = 0
-      path.each_char do |c|
-        case c
-          when '['; level += 1
-          when ']'; level -= 1
-          when '|'; ret = +'' if level == 0
-          else ret << c if level == 0
-        end
-      end
-      ret.sub(/\A\/+/,'')
+      path.gsub(PREDICATE,'').split('|').last.to_s.sub(/\A\/+/,'')
     end #}}}
 
     def self::apply(file,operation,path,xml='') #{{{
@@ -86,15 +86,8 @@ module CEWebS
 
     # everything up to the last / outside of conditions
     def self::parent(path) #{{{
-      level = 0
-      (path.length-1).downto(0) do |i|
-        case path[i]
-          when ']'; level += 1
-          when '['; level -= 1
-          when '/'; return(i == 0 ? '/' : path[0...i]) if level == 0
-        end
-      end
-      '.'
+      i = path.gsub(PREDICATE) { |m| ' ' * m.length }.rindex('/') or return '.'
+      i == 0 ? '/' : path[0...i]
     end #}}}
   end
 end
