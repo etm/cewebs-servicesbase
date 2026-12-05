@@ -9,9 +9,8 @@ module CEWebS
   #
   #   SomeView.new(...).render(:document)
   #
-  # See ReDel::Helpers for further methods.
+  # See MarkUS for further methods (text_, space_, javascript_, style_, capture_!, h_!).
   class View < MarkUS
-    include ReDel::Helpers
 
     def self::inherited(subclass) #{{{
       super

@@ -22,7 +22,7 @@ Gem::Specification.new do |s|
 
   s.add_runtime_dependency 'riddl', '~> 1.0'
   s.add_runtime_dependency 'thin', '~> 1.8'
-  s.add_runtime_dependency 'markus', '~> 4.0'
+  s.add_runtime_dependency 'markus', '~> 4.1'
   s.add_runtime_dependency 'xml-smart', '~> 0.5'
-  s.add_runtime_dependency 'redel', '~> 3.1'
+  s.add_runtime_dependency 'redel', '~> 3.1', '>= 3.1.3'
 end
