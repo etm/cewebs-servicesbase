@@ -13,6 +13,7 @@ require_relative 'view'
 require_relative 'strings'
 require_relative 'configuration'
 require_relative 'password'
+require_relative 'person'
 
 # Services call each other while they are answering a request (engine -> aman ->
 # engine), so a request must never block the whole server.

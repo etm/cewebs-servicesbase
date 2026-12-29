@@ -58,9 +58,13 @@ module CEWebS
               end
             end
           when 'valueReplace'
-            doc.find(path).each do |ele|
+            nodes = doc.find(path)
+            nodes.each do |ele|
               ele.is_a?(XML::Smart::Dom::Attribute) ? ele.value = xml : ele.text = xml
             end
+            # attributes that are missing in older files
+            name = path[/\/@([^\/]+)\z/,1]
+            doc.find(parent(path)).each { |ele| ele.attributes[name] = xml } if name && nodes.empty?
           else
             raise "Operation #{operation} not known!"
         end
