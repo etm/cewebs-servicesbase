@@ -1,6 +1,6 @@
 Gem::Specification.new do |s|
   s.name             = "cewebs-servicesbase"
-  s.version          = "3.0.4"
+  s.version          = "3.0.5"
   s.platform         = Gem::Platform::RUBY
   s.license          = "GPL-3.0-or-later"
   s.summary          = "Base for all services of CEWebS"
